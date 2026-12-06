@@ -1,0 +1,2 @@
+.card:has(> .pinned-badge){position:relative}
+.card > .pinned-badge{position:absolute;right:10px;top:10px;z-index:3;background:rgba(16,24,32,.92);color:#fff;font-size:12px;font-weight:650;border-radius:5px;padding:4px 9px;letter-spacing:.06em;box-shadow:0 1px 5px #0005}

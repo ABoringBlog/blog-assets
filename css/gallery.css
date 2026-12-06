@@ -1,0 +1,44 @@
+#dream-single-post-content [data-gallery-trigger] { cursor: zoom-in; }
+#dream-single-post-content figure > [data-gallery-trigger] { display: block; text-decoration: none; }
+#dream-single-post-content figure > [data-gallery-trigger] img { max-inline-size: 100%; height: auto; }
+[data-gallery-trigger]:focus-visible { outline: 3px solid #4aa4ed; outline-offset: 3px; }
+.pswp { --pswp-bg: #080d16; }
+.pswp__gallery-info {
+  position: absolute;
+  inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: fit-content;
+  max-width: min(720px, calc(100% - 24px));
+  max-height: 30vh;
+  overflow: auto;
+  margin-inline: auto;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #fff;
+  background: #080d16e8;
+  font-size: .86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+.pswp__gallery-info:empty { display: none; }
+.pswp__gallery-info p { margin: 0; white-space: pre-wrap; }
+.pswp__gallery-info a { color: inherit; text-decoration: underline; }
+.pswp__gallery-info details { margin-top: 4px; }
+.pswp__gallery-info summary { cursor: pointer; }
+.pswp__gallery-info dl { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0 0; }
+.pswp__gallery-info dl div { display: flex; gap: 4px; }
+.pswp__gallery-info dd { margin: 0; }
+.pswp__button--gallery-download {
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.pswp__button--gallery-download svg { width: 23px; height: 23px; }
+.pswp__button--gallery-download:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.pswp__button--gallery-download[aria-disabled="true"] { opacity: .45; }
+.post-justified-row{display:flex;gap:.5rem;margin-block:1.6rem;align-items:flex-start}
+.post-justified-row>figure{flex:var(--photo-ratio,1) 1 0;min-width:0;margin:0!important}
+.post-justified-row>figure[style*="--layout-width"]{flex:0 0 var(--layout-width)}
+.post-justified-row>figure img{display:block;width:100%;height:auto;margin:0!important}
+.post-justified-row figcaption{overflow-wrap:anywhere}

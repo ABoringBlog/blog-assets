@@ -1,0 +1,55 @@
+/* Readable type for published article pages only.
+   Does not change homepage cards, navigation, Moments, or CMS settings. */
+#dream-single-post-content {
+  font-size: 18pt;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+#dream-single-post-content :is(p, li, blockquote) {
+  font-size: inherit;
+  line-height: inherit;
+}
+#dream-single-post-content h2 {
+  font-size: calc(40px - 2pt);
+  line-height: 1.38;
+}
+#dream-single-post-content h3 {
+  font-size: calc(35px - 2pt);
+  line-height: 1.43;
+}
+#dream-single-post-content h4 {
+  font-size: calc(30px - 2pt);
+  line-height: 1.45;
+}
+.blog-hero__title {
+  font-size: clamp(calc(42px - 2pt), calc(4.6vw - 2pt), calc(58px - 2pt));
+  line-height: 1.25;
+}
+@media (max-width: 600px) {
+  #dream-single-post-content h2 {font-size: calc(34px - 2pt);}
+  #dream-single-post-content h3 {font-size: calc(30px - 2pt);}
+}
+
+/* Desktop article width: previous middle track was 2/4 (50%).
+   New middle track is 10/12 (83.33%), about 1.67x as wide. */
+@media (min-width: 1024px) {
+  .cms-article-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 10fr) minmax(0, 1fr);
+  }
+  .cms-article-layout .cms-article-main {
+    grid-column: 2 / span 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  /* Preserve readable line lengths on narrow phones. */
+  #dream-single-post-content {font-size: 18pt;}
+}
+
+/* Override the theme typography .prose max-width: 65ch cap.
+   Let the article use its full centered 10/12-column desktop track. */
+.cms-article-layout #dream-single-post-main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}

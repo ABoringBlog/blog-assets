@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "plannedVersion": "1.0.0",
+  "origin": "https://aboringblog.life",
+  "status": "staged; not activated",
+  "resourceCount": 21,
+  "totalResourceBytes": 411797,
+  "files": [
+    {
+      "path": "css/output.min.css",
+      "bytes": 104696,
+      "gitBlobSha": "bb9980470e489a05d44e884143147f682ded2224",
+      "sha256": "a05d5140d7eaad44551272bd4b6046aa4e74fbd5f2acb1fc8f0c91f2d4be5301",
+      "originUrl": "https://aboringblog.life/css/output.min.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/article-reading.css",
+      "bytes": 1578,
+      "gitBlobSha": "b60ffecf657944ebc915ebe32c9f78bdbe1a74c7",
+      "sha256": "e1997f163f446a3fce55737f935fc1114a13b3677413580d31aed6a9c7f65d04",
+      "originUrl": "https://aboringblog.life/css/article-reading.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/blog-hero.css",
+      "bytes": 1986,
+      "gitBlobSha": "76d267a4f37af8796c7e626c6c1e0e198755d437",
+      "sha256": "2252a1a3f163aeff68f9e81243df3e09ab4e94636af38bebbc0d752e4c582632",
+      "originUrl": "https://aboringblog.life/css/blog-hero.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/cms-site-settings.css",
+      "bytes": 776,
+      "gitBlobSha": "b38a0f912fa96ea4a719820c9ea8842e4dff4bdd",
+      "sha256": "11b39572b889578dbe4ade2986fa3600990b833c667a51ce93d599662bc45637",
+      "originUrl": "https://aboringblog.life/css/cms-site-settings.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/gallery.css",
+      "bytes": 2081,
+      "gitBlobSha": "2cd7f5c26d3c539295b9927f1cc05403ac8deac3",
+      "sha256": "c2041e87781c1c564f5608fa227dbadf70d244b363d0098fbea982631e822fc8",
+      "originUrl": "https://aboringblog.life/css/gallery.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/moments.css",
+      "bytes": 3025,
+      "gitBlobSha": "0f0777bba0337a93789c534cc102c9fea64c707c",
+      "sha256": "1d0ec67f78134dc0f7cd259c4beb1b9a424e32054d4b1416551a06bd4df57714",
+      "originUrl": "https://aboringblog.life/css/moments.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/on-this-day.css",
+      "bytes": 2395,
+      "gitBlobSha": "a261872f24fd997f9a0506f15845fe13552af0b7",
+      "sha256": "bac9b1283619722165d6e8a4fbfcc083e302edb8a25c5ba9abb649fc8cd7cd1b",
+      "originUrl": "https://aboringblog.life/css/on-this-day.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/pinned-badge.css",
+      "bytes": 271,
+      "gitBlobSha": "967bb537c0592cb16fb7de2e4b4afb1089cabb00",
+      "sha256": "131f2373dc556ea16862c75e3887d5646333acef0eb1add24ce7a748b2ef584a",
+      "originUrl": "https://aboringblog.life/css/pinned-badge.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "css/plyr-site.css",
+      "bytes": 424,
+      "gitBlobSha": "9ce923818501d670ee69405c26ecc0306da60e7d",
+      "sha256": "3b252abcb7ec92a8ea48b9c9f4d74b85638254ae52a1a4575b4f82492847e5b1",
+      "originUrl": "https://aboringblog.life/css/plyr-site.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "js/grid.min.js",
+      "bytes": 484,
+      "gitBlobSha": "4d07c3ead6902c96fda071185fedfc31a403d61b",
+      "sha256": "6854ec1083edc3ecde67116f1ec4dfdc2b9129f62351b67565bbfe7c945fa1e0",
+      "originUrl": "https://aboringblog.life/js/grid.min.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "js/main.min.js",
+      "bytes": 1512,
+      "gitBlobSha": "d198b384357abeaeee2c459b03abd5d3622857f1",
+      "sha256": "d6309f3d2949b267459032308e8c5e3561b2eb46dc766be70d7113aa04021853",
+      "originUrl": "https://aboringblog.life/js/main.min.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "js/on-this-day.js",
+      "bytes": 6857,
+      "gitBlobSha": "49cdb35eae3349b0f30d61a8bc19059e4b924390",
+      "sha256": "6ef0fc4108abfb94de50f782888cffed3c90c9bbd215674d473ea48f79666d04",
+      "originUrl": "https://aboringblog.life/js/on-this-day.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "js/gallery.js",
+      "bytes": 13829,
+      "gitBlobSha": "fc62179d65e7b16f83f392e1553281e0dd08ffd3",
+      "sha256": "c69ac7e20c07bdab1f6a8e9b909df43f138e289a7975d91b16b7392d97c45f6e",
+      "originUrl": "https://aboringblog.life/js/gallery.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "js/plyr-site.js",
+      "bytes": 1625,
+      "gitBlobSha": "12df123d3f1010acf417a01d9c9cc20e1288246b",
+      "sha256": "4e67eca42e3679e3f552362921b3cfa8332a427ff9f0823ab3be178c78f2dd8a",
+      "originUrl": "https://aboringblog.life/js/plyr-site.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "js/rss-copy.js",
+      "bytes": 807,
+      "gitBlobSha": "8e998671e9b0b5005353e0eb8ba2973a0712c10b",
+      "sha256": "5f1b5da873b60f1396cf3e434dc1188723f72097a1a07143bd1c1611171fdfd4",
+      "originUrl": "https://aboringblog.life/js/rss-copy.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "vendor/alpinejs-3.17.5/cdn.min.js",
+      "bytes": 55935,
+      "gitBlobSha": "1a46daae6a0a2deac6cd04a77f28193036765359",
+      "sha256": "b4036e9e9ac22fa6f6ae1ba292e015e1f3e9c85d0d79e73e4c8eb9bb139b522e",
+      "originUrl": "https://aboringblog.life/vendor/alpinejs-3.17.5/cdn.min.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "vendor/justified-layout-4.1.0/justified-layout.min.js",
+      "bytes": 5698,
+      "gitBlobSha": "04e3dfadc17a7e25710aead1ad3bbd4f11e3e0bd",
+      "sha256": "370952ce8dc551cdcf9fc25ead88d9635e8980014bdbb78ee4a11d5e221f3d6b",
+      "originUrl": "https://aboringblog.life/vendor/justified-layout-4.1.0/justified-layout.min.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "vendor/photoswipe-5.4.4/photoswipe.css",
+      "bytes": 6995,
+      "gitBlobSha": "c8498eab9b07c6962a0b702458db0ba96e00de90",
+      "sha256": "3916557e85d57a6861ff211e72287bbae2ccc66ee2b453a7a915ba85723c90c5",
+      "originUrl": "https://aboringblog.life/vendor/photoswipe-5.4.4/photoswipe.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "vendor/photoswipe-5.4.4/photoswipe.esm.min.js",
+      "bytes": 54270,
+      "gitBlobSha": "cc924b79afa73872c466467d64da07bfe0d0953d",
+      "sha256": "542069771beb34dc461cdb9374da8af643c591ebf65d8ec36331dd9a0681ebd4",
+      "originUrl": "https://aboringblog.life/vendor/photoswipe-5.4.4/photoswipe.esm.min.js",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "vendor/plyr/3.8.5/plyr.css",
+      "bytes": 32612,
+      "gitBlobSha": "6924c2cfd6ca21c575df4246caf84b1b4f423d18",
+      "sha256": "b5b0b0d4a4042361e89378924d82120994b4f9e3193508e6c0f6d15754f80259",
+      "originUrl": "https://aboringblog.life/vendor/plyr/3.8.5/plyr.css",
+      "activation": "pending cross-origin and dependency tests"
+    },
+    {
+      "path": "vendor/plyr/3.8.5/plyr.min.js",
+      "bytes": 113941,
+      "gitBlobSha": "cc157e81e4c482df7412fb1916442673d586bbd4",
+      "sha256": "3861802c6e5e46c0acc104a5ecec761c2992a7e93a685fab349004c44436410a",
+      "originUrl": "https://aboringblog.life/vendor/plyr/3.8.5/plyr.min.js",
+      "activation": "pending cross-origin and dependency tests"
+    }
+  ],
+  "excluded": [
+    "HTML",
+    "posts and content data",
+    "fonts pending license/size review",
+    "Ionicons pending complete module/icon dependency review",
+    "staging-only scripts",
+    "credentials and configuration"
+  ]
+}
