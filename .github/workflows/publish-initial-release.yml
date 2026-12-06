@@ -1,0 +1,29 @@
+name: Publish initial asset snapshot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-initial-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish verified 1.0.0 snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT: 7fab1bc71238641a767d8c62637ba8cf4abb2f4e
+        run: |
+          set -euo pipefail
+          if gh release view 1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            existing="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/1.0.0" --jq '.object.sha')"
+            test "$existing" = "$SNAPSHOT"
+            echo "Release already exists at the verified snapshot."
+          else
+            gh release create 1.0.0 --repo "$GITHUB_REPOSITORY" --target "$SNAPSHOT" --title "1.0.0 - Initial WebCache asset snapshot" --notes "Initial verified public frontend asset snapshot for WebCache review. Includes 21 production CSS/JavaScript assets, connectivity probes, integrity manifest and upstream license notices. CDN activation and regional routing remain disabled pending approval and testing."
+          fi
