@@ -146,6 +146,12 @@ jobs:
           python -m pip install playwright==1.65.1
           python -m playwright install --with-deps chromium
           python operations/performance/browser-live-cdn.py "$RUNNER_TEMP/candidate/asset-manifest.json"
+      - uses: actions/upload-artifact@v4
+        if: inputs.publish && success()
+        with:
+          name: webcache-verified-allowlist
+          path: ${{ runner.temp }}/verified-webcache-assets.mjs
+          retention-days: 30
       - name: Record latest successful verification
         if: inputs.publish && success()
         working-directory: assets
@@ -153,7 +159,13 @@ jobs:
           set -euo pipefail
           version="$(jq -r .version "$RUNNER_TEMP/candidate/release-plan.json")"
           source="$(jq -r .sourceCommit "$RUNNER_TEMP/candidate/asset-manifest.json")"
-          jq -n --arg version "$version" --arg sourceCommit "$source" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{version:$version,sourceCommit:$source,verifiedAt:$at,routingEnabled:false}' > latest-verified.json
+          # Keep the tag's source distinct from the currently verified deployment.
+          tag_commit="$(git rev-parse "$version^{commit}")"
+          published_source="$(git show "$version:asset-manifest.json" | jq -er .sourceCommit)"
+          jq -n --arg version "$version" --arg sourceCommit "$published_source" --arg verifiedBuildCommit "$source" \
+            --arg assetCommit "$tag_commit" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg runUrl "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{version:$version,sourceCommit:$sourceCommit,verifiedBuildCommit:$verifiedBuildCommit,assetCommit:$assetCommit,verifiedAt:$at,workflowRun:$runUrl,routingEnabled:false}' > latest-verified.json
           git add latest-verified.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
@@ -161,10 +173,4 @@ jobs:
             git commit -m "Record verified WebCache assets $version"
             git push origin HEAD:main
           fi
-      - uses: actions/upload-artifact@v4
-        if: inputs.publish && success()
-        with:
-          name: webcache-verified-allowlist
-          path: ${{ runner.temp }}/verified-webcache-assets.mjs
-          retention-days: 30
 
