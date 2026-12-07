@@ -1,27 +1,9 @@
 {
   "version": "1.1.0",
   "sourceCommit": "0c8ff8407e36fde7b39f31cebf03be5796f3f128",
+  "verifiedBuildCommit": "2ff047d25a98fd83fb097c25834101a46ac6cd8c",
   "assetCommit": "834dddd26b6808190fca71820606b683079fcd60",
-  "verifiedAt": "2026-12-07T10:49:18.706842+00:00",
-  "origin": {
-    "url": "https://6d2c8614.aboringblog.pages.dev",
-    "passed": 40,
-    "total": 40
-  },
-  "cdn": {
-    "passed": 20,
-    "total": 20,
-    "warmHit": 20,
-    "region": "Canada / YUL"
-  },
-  "browser": {
-    "origin": "https://aboringblog.life/",
-    "browser": "Chrome 158.0.8127.108",
-    "cssLoaded": 11,
-    "jsIntegrityAndPreload": 9,
-    "badIntegrityRejected": true,
-    "jsExecutionNotCertified": true
-  },
-  "mainlandVerified": false,
+  "verifiedAt": "2026-12-07T11:08:59Z",
+  "workflowRun": "https://github.com/ABoringBlog/blog-assets/actions/runs/47806934872",
   "routingEnabled": false
 }
