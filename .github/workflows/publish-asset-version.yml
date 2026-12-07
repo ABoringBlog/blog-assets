@@ -33,12 +33,12 @@ jobs:
             echo "Provider gate is closed; no tag or push is allowed." >&2
             exit 1
           fi
-      - name: Require read-only access to private site source
+      - name: Require repository-scoped read-only SSH access
         env:
-          SITE_READ_TOKEN: ${{ secrets.SITE_READ_TOKEN }}
+          SITE_READ_SSH_KEY: ${{ secrets.SITE_READ_SSH_KEY }}
         run: |
-          if [ -z "$SITE_READ_TOKEN" ]; then
-            echo "Configure SITE_READ_TOKEN with contents:read on ABoringBlog/aboringblog before running this workflow." >&2
+          if [ -z "$SITE_READ_SSH_KEY" ]; then
+            echo "Configure the repository-scoped read-only SITE_READ_SSH_KEY before running this workflow." >&2
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -50,12 +50,23 @@ jobs:
           repository: ABoringBlog/aboringblog
           ref: ${{ inputs.source_commit }}
           path: site-src
-          submodules: true
+          submodules: false
           fetch-depth: 0
-          # This repository is private. The public assets repo's GITHUB_TOKEN
-          # cannot read it; use a token scoped to this repo's contents:read.
-          token: ${{ secrets.SITE_READ_TOKEN }}
+          # Private source credential is read-only and removed after checkout.
+          ssh-key: ${{ secrets.SITE_READ_SSH_KEY }}
           persist-credentials: false
+      - name: Validate trusted source and fetch public theme
+        env:
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$SOURCE_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git -C site-src rev-parse HEAD)" = "$SOURCE_COMMIT"
+          git -C site-src merge-base --is-ancestor "$SOURCE_COMMIT" refs/remotes/origin/main || git -C site-src merge-base --is-ancestor "$SOURCE_COMMIT" refs/remotes/origin/perf/full-site-20261206
+          test "$(git -C site-src config -f .gitmodules --get submodule.themes/dream.url)" = https://github.com/g1eny0ung/hugo-theme-dream.git
+          test "$(git -C site-src config -f .gitmodules --get-regexp "^submodule.*.url$" | wc -l)" -eq 1
+          git -C site-src submodule update --init -- themes/dream
       - uses: actions/setup-node@v4
         with:
           node-version: 22.16.0
