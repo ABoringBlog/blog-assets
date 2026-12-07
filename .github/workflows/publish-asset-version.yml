@@ -1,0 +1,148 @@
+name: Prepare and gated publish of immutable WebCache assets
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Exact aboringblog source commit deployed by Pages
+        required: true
+        type: string
+      site_base_url:
+        description: Exact Pages deployment base URL
+        required: true
+        type: string
+      publish:
+        description: Publish only after Alink confirms new-version permission
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: webcache-immutable-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Enforce provider authorization gate
+        env:
+          ALLOWED: ${{ vars.WEBCACHE_RELEASE_AUTHORIZED }}
+          REQUESTED: ${{ inputs.publish }}
+        run: |
+          if [ "$REQUESTED" = "true" ] && [ "$ALLOWED" != "true" ]; then
+            echo "Provider gate is closed; no tag or push is allowed." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          path: assets
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: ABoringBlog/aboringblog
+          ref: ${{ inputs.source_commit }}
+          path: site-src
+          submodules: true
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.11'
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.169.0'
+          extended: true
+      - name: Build deployed bytes and plan immutable version
+        env:
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          SITE_BASE_URL: ${{ inputs.site_base_url }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$SITE_BASE_URL" =~ ^https://[a-zA-Z0-9.-]+/$ ]]
+          test "$(git -C site-src rev-parse HEAD)" = "$SOURCE_COMMIT"
+          python -m pip install fonttools==4.61.0 brotli==1.2.1
+          npm ci --prefix site-src/cloud-cms
+          cp assets/asset-manifest.json "$RUNNER_TEMP/prior-manifest.json"
+          printf '{"latestPublishedManifest":"prior-manifest.json"}\n' > "$RUNNER_TEMP/release-state.json"
+          cd site-src
+          python operations/performance/build-site.py --base-url "$SITE_BASE_URL" --destination "$RUNNER_TEMP/site"
+          node operations/performance/prepare-asset-release.mjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/candidate" "$SOURCE_COMMIT" "$RUNNER_TEMP/release-state.json"
+          node operations/performance/verify-deployed-origin.mjs "$RUNNER_TEMP/candidate/asset-manifest.json" "$SITE_BASE_URL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webcache-release-plan
+          path: ${{ runner.temp }}/candidate/
+          retention-days: 14
+      - name: Publish changed resources with an atomic tag push
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/candidate/release-plan.json"
+          if [ "$(jq -r .needsRelease "$plan")" != "true" ]; then
+            echo "Resource bytes unchanged; reusing current version."
+            version="$(jq -r .version "$plan")"
+            if ! gh release view "$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release create "$version" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$version" --notes "Immutable public CSS/JS; CDN routing disabled."
+            fi
+            exit 0
+          fi
+          version="$(jq -r .version "$plan")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd assets
+          git fetch origin main --tags
+          test "$(git rev-parse origin/main)" = "$EXPECTED_HEAD"
+          if git ls-remote --exit-code --tags origin "refs/tags/$version" >/dev/null; then
+            echo "Immutable tag already exists." >&2
+            exit 1
+          fi
+          rsync -a --exclude README.md --exclude release-plan.json "$RUNNER_TEMP/candidate/" ./
+          printf '# A Boring Blog assets %s\n\nSee asset-manifest.json for hashes, source commit, dependencies and licenses.\n' "$version" > README.md
+          git add -A
+          git diff --cached --quiet && { echo "Empty release." >&2; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish immutable WebCache assets $version"
+          git tag -a "$version" -m "Immutable WebCache assets $version"
+          git push --atomic origin HEAD:main "refs/tags/$version"
+          gh release create "$version" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$version" --notes "Immutable public CSS/JS. CDN routing remains disabled until live verification."
+      - name: Verify CDN bytes and generate disabled allowlist
+        if: inputs.publish
+        working-directory: site-src
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version "$RUNNER_TEMP/candidate/release-plan.json")"
+          git ls-remote --exit-code --tags https://github.com/ABoringBlog/blog-assets.git "refs/tags/$version" >/dev/null
+          node operations/performance/verify-cdn-release.mjs "$RUNNER_TEMP/candidate/asset-manifest.json" "$RUNNER_TEMP/site"
+          node operations/performance/generate-verified-webcache-assets.mjs "$RUNNER_TEMP/candidate/asset-manifest.json" "$RUNNER_TEMP/site" "$RUNNER_TEMP/verified-webcache-assets.mjs"
+          python -m pip install playwright==1.65.1
+          python -m playwright install --with-deps chromium
+          python operations/performance/browser-live-cdn.py "$RUNNER_TEMP/candidate/asset-manifest.json"
+      - name: Record latest successful verification
+        if: inputs.publish && success()
+        working-directory: assets
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version "$RUNNER_TEMP/candidate/release-plan.json")"
+          source="$(jq -r .sourceCommit "$RUNNER_TEMP/candidate/asset-manifest.json")"
+          jq -n --arg version "$version" --arg sourceCommit "$source" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{version:$version,sourceCommit:$source,verifiedAt:$at,routingEnabled:false}' > latest-verified.json
+          git add latest-verified.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Record verified WebCache assets $version"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: inputs.publish && success()
+        with:
+          name: webcache-verified-allowlist
+          path: ${{ runner.temp }}/verified-webcache-assets.mjs
+          retention-days: 30
+
